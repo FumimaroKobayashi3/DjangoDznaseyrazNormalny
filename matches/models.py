@@ -19,6 +19,6 @@ class Match(models.Model):
     visitors = models.CharField(max_length=150)
     home_score = models.IntegerField(default=0)
     visitors_score = models.IntegerField(default=0)
-    winner = models.CharField(null=True, blank=True)
+    winner = models.CharField(null=True, blank=True, max_length=150)
     def __str__(self):
         return f"{self.home} vs {self.visitors}"
