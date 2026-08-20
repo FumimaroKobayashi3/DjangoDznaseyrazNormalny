@@ -5,14 +5,16 @@
     <title>Матчи</title>
 </head>
 <body>
-    <h1>Список матчей</h1>
+<h1>{{ title }}</h1>
 
     {% for match in matches %}
-        <div>
-            <h3>{{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}</h3>
-            <p><strong>Локация:</strong> {{ match.location }}</p>
-            <p><strong>Время:</strong> {{ match.start_time|date:"d.m.Y H:i" }} — {{ match.end_time|date:"H:i" }}</p>
-        </div>
+        <h3>
+            <a href="/matches/{{ match.id }}/">
+                {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
+            </a>
+        </h3>
+        <p>Локация: {{ match.location }}</p>
+        <p>Время: {{ match.start_time }} — {{ match.end_time }}</p>
         <hr>
     {% empty %}
         <p>Матчей пока нет.</p>

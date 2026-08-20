@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Матч {{ match.id }}</title>
+</head>
+<body>
+    <h1>{{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}</h1>
+
+    <p>Локация: {{ match.location }}</p>
+    <p>Начало: {{ match.start_time }}</p>
+    <p>Конец: {{ match.end_time }}</p>
+
+    {% if match.tournament %}
+        <p>Турнир: {{ match.tournament.name }}</p>
+    {% else %}
+        <p>Турнир: Нет</p>
+    {% endif %}
+
+    <a href="/matches/">Назад</a>
+</body>
+</html>

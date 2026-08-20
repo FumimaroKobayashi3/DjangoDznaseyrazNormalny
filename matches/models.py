@@ -20,5 +20,13 @@ class Match(models.Model):
     home_score = models.IntegerField(default=0)
     visitors_score = models.IntegerField(default=0)
     winner = models.CharField(null=True, blank=True, max_length=150)
+    #короче нулл тру и бланк тру нужны здесь как костыли чтобы не жаловался джанго на сетНулл при миграции
+    tournament = models.ForeignKey("SportTournament", related_name="tournament", on_delete=models.SET_NULL, null=True, blank=True)
     def __str__(self):
         return f"{self.home} vs {self.visitors}"
+class SportTournament(models.Model):
+    name = models.CharField(max_length=150, null=True, blank=True)
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    def __str__(self):
+        return self.name
