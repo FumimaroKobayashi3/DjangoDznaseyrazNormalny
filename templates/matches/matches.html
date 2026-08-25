@@ -5,7 +5,9 @@
     <title>Матчи</title>
 </head>
 <body>
-<h1>{{ title }}</h1>
+    <p><a href="/matches/tournaments/">Перейти к списку турниров</a></p>
+
+    <h1>{{ title }}</h1>
 
     {% for match in matches %}
         <h3>
@@ -15,6 +17,9 @@
         </h3>
         <p>Локация: {{ match.location }}</p>
         <p>Время: {{ match.start_time }} — {{ match.end_time }}</p>
+        {% if match.tournament %}
+            <p>Турнир: <a href="/matches/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>
+        {% endif %}
         <hr>
     {% empty %}
         <p>Матчей пока нет.</p>

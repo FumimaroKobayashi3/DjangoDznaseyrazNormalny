@@ -11,7 +11,11 @@
     <p>Конец: {{ match.end_time }}</p>
 
     {% if match.tournament %}
-        <p>Турнир: {{ match.tournament.name }}</p>
+        <!-- Ссылка на страницу турнира -->
+        <p>Турнир: <a href="/matches/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>
+    {% else %}
+        <p>Турнир: Нет</p>
+    {% endif %}
     {% else %}
         <p>Турнир: Нет</p>
     {% endif %}

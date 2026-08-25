@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ tournament.name }}</title>
+</head>
+<body>
+    <h1>Турнир: {{ tournament.name }}</h1>
+    <p>Старт: {{ tournament.start_date }}</p>
+    <p>Конец: {{ tournament.end_date }}</p>
+
+    <h2>Матчи турнира:</h2>
+    {% for match in matches %}
+        <div>
+            <h4>
+                <!-- Ссылка на страницу конкретного матча -->
+                <a href="/matches/{{ match.id }}/">
+                    {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
+                </a>
+            </h4>
+            <p>Начало: {{ match.start_time }} | Конец: {{ match.end_time }}</p>
+            <p>Победитель: {{ match.winner|default:"Ещё не определён" }}</p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>В этом турнире пока нет матчей.</p>
+    {% endfor %}
+
+    <a href="/matches/tournaments/">К списку турниров</a>
+</body>
+</html>

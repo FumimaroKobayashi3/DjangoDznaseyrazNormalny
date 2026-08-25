@@ -5,5 +5,7 @@ urlpatterns = [
     path('', views.matches, name='matches'),
     path('live/', views.live, name='live'),
     path('future/', views.future, name='future'),
-    path('<int:match_id>/', views.match_det, name='match_det')
+    path('<int:match_id>/', views.match_det, name='match_det'),
+    path('tournaments/', views.tournaments, name='tournaments'),
+    path('tournaments/<int:tournament_id>/', views.tournament_det, name='tournament_det'),
 ]

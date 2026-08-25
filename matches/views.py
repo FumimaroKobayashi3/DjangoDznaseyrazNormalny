@@ -1,7 +1,7 @@
 from django.http import HttpResponse, Http404
 from django.template import loader
 from django.utils import timezone
-from .models import Match
+from .models import Match, SportTournament
 
 def matches(request):
     template = loader.get_template('matches/matches.html')
@@ -30,4 +30,33 @@ def match_det(request, match_id):
     except Match.DoesNotExist:
         raise Http404("Матч не найден")
     rend = template.render({'match': match}, request)
+    return HttpResponse(rend)
+
+
+def tournaments(request):
+    template = loader.get_template('matches/tournaments.html')
+    all_tournaments = SportTournament.objects.all()
+    now = timezone.now()
+
+    for t in all_tournaments:
+        t.finished_count = t.matches.filter(end_time__lt=now).count()
+
+    rend = template.render({'tournaments': all_tournaments, 'title': 'Список турниров'}, request)
+    return HttpResponse(rend)
+
+
+def tournament_det(request, tournament_id):
+    template = loader.get_template('matches/tournament_det.html')
+    try:
+        tournament = SportTournament.objects.get(pk=tournament_id)
+    except SportTournament.DoesNotExist:
+        raise Http404("Турнир не найден")
+
+    matches_list = tournament.matches.all().order_by('start_time')
+
+    context = {
+        'tournament': tournament,
+        'matches': matches_list
+    }
+    rend = template.render(context, request)
     return HttpResponse(rend)

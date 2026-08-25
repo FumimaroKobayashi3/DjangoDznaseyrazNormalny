@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    {% for tournament in tournaments %}
+        <h3>
+            <!-- Ссылка со списка турниров на отдельный турнир и число прошедших матчей -->
+            <a href="/matches/tournaments/{{ tournament.id }}/">
+                {{ tournament.name }} ({{ tournament.finished_count }})
+            </a>
+        </h3>
+        <p>Даты: {{ tournament.start_date }} — {{ tournament.end_date }}</p>
+        <hr>
+    {% empty %}
+        <p>Турниров пока нет.</p>
+    {% endfor %}
+
+    <p><a href="/matches/">К списку матчей</a></p>
+</body>
+</html>
