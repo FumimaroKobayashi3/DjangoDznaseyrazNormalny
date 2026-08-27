@@ -2,6 +2,8 @@ from django.http import HttpResponse, Http404
 from django.template import loader
 from django.utils import timezone
 from .models import Match, SportTournament
+from .forms import CreateMatchesForm, CreateTournamentForm
+from django.shortcuts import render, redirect
 
 def matches(request):
     template = loader.get_template('matches/matches.html')
@@ -60,3 +62,34 @@ def tournament_det(request, tournament_id):
     }
     rend = template.render(context, request)
     return HttpResponse(rend)
+
+def matches_create(request):
+    if request.method == "GET":
+        form = CreateMatchesForm()
+        template = loader.get_template('matches/matches_create.html')
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+    elif request.method == "POST":
+        form_data = CreateMatchesForm(request.POST)
+        if form_data.is_valid():
+            form_data.save
+            return redirect("CREATEMATCHESFORM")
+        template = loader.get_template('matches/matches_create.html')
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+
+
+def tournament_create(request):
+    if request.method == "GET":
+        form = CreateTournamentForm()
+        template = loader.get_template('matches/tournament_create.html')
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+    elif request.method == "POST":
+        form_data = CreateTournamentForm(request.POST)
+        if form_data.is_valid():
+            form_data.save
+            return redirect("CREATETOURNAMENTFORM")
+        template = loader.get_template('matches/tournament_create.html')
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
