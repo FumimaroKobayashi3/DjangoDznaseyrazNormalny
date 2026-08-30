@@ -5,7 +5,11 @@
 </head>
 <body>
     <h1>{{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}</h1>
-
+    <p>
+        <a href="/matches/edit/{{ match.id }}/">
+            Редактировать этот матч
+        </a>
+    </p>
     <p>Локация: {{ match.location }}</p>
     <p>Начало: {{ match.start_time }}</p>
     <p>Конец: {{ match.end_time }}</p>

@@ -5,6 +5,11 @@
     <title>{{ tournament.name }}</title>
 </head>
 <body>
+    <p>
+        <a href="/matches/tournaments/edit/{{ tournament.id }}/">
+            Редактировать этот турнир
+        </a>
+    </p>
     <h1>Турнир: {{ tournament.name }}</h1>
     <p>Старт: {{ tournament.start_date }}</p>
     <p>Конец: {{ tournament.end_date }}</p>

@@ -3,7 +3,7 @@ from django.template import loader
 from django.utils import timezone
 from .models import Match, SportTournament
 from .forms import CreateMatchesForm, CreateTournamentForm
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 
 def matches(request):
     template = loader.get_template('matches/matches.html')
@@ -72,8 +72,8 @@ def matches_create(request):
     elif request.method == "POST":
         form_data = CreateMatchesForm(request.POST)
         if form_data.is_valid():
-            form_data.save
-            return redirect("CREATEMATCHESFORM")
+            form_data.save()
+            return redirect("matches")
         template = loader.get_template('matches/matches_create.html')
         rend = template.render({"form": form}, request)
         return HttpResponse(rend)
@@ -89,7 +89,49 @@ def tournament_create(request):
         form_data = CreateTournamentForm(request.POST)
         if form_data.is_valid():
             form_data.save
-            return redirect("CREATETOURNAMENTFORM")
+            return redirect("tournaments")
         template = loader.get_template('matches/tournament_create.html')
         rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+
+
+def matches_edit(request, match_id):
+    match_instance = get_object_or_404(Match, pk=match_id)
+    
+    if request.method == "GET":
+        
+        form = CreateMatchesForm(instance=match_instance)
+        template = loader.get_template('matches/matches_create.html') 
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+        
+    elif request.method == "POST":
+        
+        form_data = CreateMatchesForm(request.POST, instance=match_instance)
+        if form_data.is_valid():
+            form_data.save()
+            return redirect("match_det", match_id=match_instance.id)
+            
+        template = loader.get_template('matches/matches_create.html')
+        rend = template.render({"form": form_data}, request)
+        return HttpResponse(rend)
+
+
+def tournament_edit(request, tournament_id):
+    tournament_instance = get_object_or_404(SportTournament, pk=tournament_id)
+    
+    if request.method == "GET":
+        form = CreateTournamentForm(instance=tournament_instance)
+        template = loader.get_template('matches/tournament_create.html')
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+        
+    elif request.method == "POST":
+        form_data = CreateTournamentForm(request.POST, instance=tournament_instance)
+        if form_data.is_valid():
+            form_data.save()
+            return redirect("tournament_det", tournament_id=tournament_instance.id)
+            
+        template = loader.get_template('matches/tournament_create.html')
+        rend = template.render({"form": form_data}, request)
         return HttpResponse(rend)
