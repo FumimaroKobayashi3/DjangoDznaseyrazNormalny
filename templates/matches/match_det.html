@@ -1,26 +1,29 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
+    <meta charset="UTF-8">
     <title>Матч {{ match.id }}</title>
 </head>
 <body>
     <h1>{{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}</h1>
-    <p>
-        <a href="/matches/edit/{{ match.id }}/">
-            Редактировать этот матч
-        </a>
-    </p>
+
+    {% if user.is_superuser %}
+        <p>
+            <a href="/matches/edit/{{ match.id }}/">Редактировать этот матч</a> | 
+            <a href="/matches/delete/{{ match.id }}/">Удалить этот матч</a>
+        </p>
+    {% endif %}
+
     <p>Локация: {{ match.location }}</p>
     <p>Начало: {{ match.start_time }}</p>
     <p>Конец: {{ match.end_time }}</p>
 
     {% if match.tournament %}
-        <!-- Ссылка на страницу турнира -->
         <p>Турнир: <a href="/matches/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>
     {% else %}
         <p>Турнир: Нет</p>
     {% endif %}
 
-    <a href="/matches/">Назад</a>
+    <p><a href="/matches/">Назад к списку матчей</a></p>
 </body>
 </html>

@@ -9,20 +9,25 @@
 
     <h1>{{ title }}</h1>
 
-    {% for match in matches %}
-        <h3>
-            <a href="/matches/{{ match.id }}/">
-                {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
-            </a>
-        </h3>
-        <p>Локация: {{ match.location }}</p>
-        <p>Время: {{ match.start_time }} — {{ match.end_time }}</p>
-        {% if match.tournament %}
-            <p>Турнир: <a href="/matches/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>
-        {% endif %}
-        <hr>
-    {% empty %}
-        <p>Матчей пока нет.</p>
-    {% endfor %}
+{% for match in matches %}
+    <h3>
+        <a href="/matches/{{ match.id }}/">
+            {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
+        </a>
+    </h3>
+    <p>Локация: {{ match.location }}</p>
+    <p>Время: {{ match.start_time }} — {{ match.end_time }}</p>
+
+    
+    {% if user.is_superuser %}
+        <p>
+            <a href="/matches/{{ match.id }}/">Просмотр</a> | 
+            <a href="/matches/edit/{{ match.id }}/">Редактировать</a> | 
+            <a href="/matches/delete/{{ match.id }}/">Удалить</a>
+        </p>
+    {% endif %}
+
+    <hr>
+{% endfor %}
 </body>
 </html>

@@ -5,11 +5,13 @@
     <title>{{ tournament.name }}</title>
 </head>
 <body>
-    <p>
-        <a href="/matches/tournaments/edit/{{ tournament.id }}/">
-            Редактировать этот турнир
-        </a>
-    </p>
+    {% if user.is_superuser %}
+        <p>
+            <a href="/matches/tournaments/edit/{{ tournament.id }}/">Редактировать этот турнир</a> | 
+            <a href="/matches/tournaments/delete/{{ tournament.id }}/">Удалить этот турнир</a>
+        </p>
+    {% endif %}
+
     <h1>Турнир: {{ tournament.name }}</h1>
     <p>Старт: {{ tournament.start_date }}</p>
     <p>Конец: {{ tournament.end_date }}</p>
@@ -18,7 +20,6 @@
     {% for match in matches %}
         <div>
             <h4>
-                <!-- Ссылка на страницу конкретного матча -->
                 <a href="/matches/{{ match.id }}/">
                     {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
                 </a>
@@ -31,6 +32,6 @@
         <p>В этом турнире пока нет матчей.</p>
     {% endfor %}
 
-    <a href="/matches/tournaments/">К списку турниров</a>
+    <p><a href="/matches/tournaments/">К списку турниров</a></p>
 </body>
 </html>

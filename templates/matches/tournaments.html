@@ -7,19 +7,25 @@
 <body>
     <h1>{{ title }}</h1>
 
-    {% for tournament in tournaments %}
-        <h3>
-            <!-- Ссылка со списка турниров на отдельный турнир и число прошедших матчей -->
-            <a href="/matches/tournaments/{{ tournament.id }}/">
-                {{ tournament.name }} ({{ tournament.finished_count }})
-            </a>
-        </h3>
-        <p>Даты: {{ tournament.start_date }} — {{ tournament.end_date }}</p>
-        <hr>
-    {% empty %}
-        <p>Турниров пока нет.</p>
-    {% endfor %}
 
+{% for tournament in tournaments %}
+    <h3>
+        <a href="/matches/tournaments/{{ tournament.id }}/">
+            {{ tournament.name }} ({{ tournament.finished_count }})
+        </a>
+    </h3>
+    <p>Даты: {{ tournament.start_date }} — {{ tournament.end_date }}</p>
+
+    {% if user.is_superuser %}
+        <p>
+            <a href="/matches/tournaments/{{ tournament.id }}/">Просмотр</a> | 
+            <a href="/matches/tournaments/edit/{{ tournament.id }}/">Редактировать</a> | 
+            <a href="/matches/tournaments/delete/{{ tournament.id }}/">Удалить</a>
+        </p>
+    {% endif %}
+
+    <hr>
+{% endfor %}
     <p><a href="/matches/">К списку матчей</a></p>
 </body>
 </html>

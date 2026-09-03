@@ -24,6 +24,8 @@ def future(request):
     future_matches = Match.objects.filter(start_time__gt=now).order_by('start_time')
     rend = template.render({'matches': future_matches, 'title': 'Предстоящие матчи'}, request)
     return HttpResponse(rend)
+
+
 def match_det(request, match_id):
     now = timezone.now()
     template = loader.get_template('matches/match_det.html')
@@ -64,38 +66,49 @@ def tournament_det(request, tournament_id):
     return HttpResponse(rend)
 
 def matches_create(request):
+    if not request.user.is_superuser:
+        raise Http404("Страница доступна только администратору")
+    
     if request.method == "GET":
         form = CreateMatchesForm()
         template = loader.get_template('matches/matches_create.html')
         rend = template.render({"form": form}, request)
         return HttpResponse(rend)
+        
     elif request.method == "POST":
         form_data = CreateMatchesForm(request.POST)
         if form_data.is_valid():
             form_data.save()
             return redirect("matches")
+            
         template = loader.get_template('matches/matches_create.html')
-        rend = template.render({"form": form}, request)
+        rend = template.render({"form": form_data}, request)
         return HttpResponse(rend)
 
 
 def tournament_create(request):
+    if not request.user.is_superuser:
+        raise Http404("Страница доступна только администратору")
+        
     if request.method == "GET":
         form = CreateTournamentForm()
         template = loader.get_template('matches/tournament_create.html')
         rend = template.render({"form": form}, request)
         return HttpResponse(rend)
+        
     elif request.method == "POST":
         form_data = CreateTournamentForm(request.POST)
         if form_data.is_valid():
-            form_data.save
+            form_data.save()  
             return redirect("tournaments")
+            
         template = loader.get_template('matches/tournament_create.html')
-        rend = template.render({"form": form}, request)
+        rend = template.render({"form": form_data}, request)
         return HttpResponse(rend)
 
-
 def matches_edit(request, match_id):
+    if not request.user.is_superuser:
+        raise Http404("Страница доступна только администратору")
     match_instance = get_object_or_404(Match, pk=match_id)
     
     if request.method == "GET":
@@ -118,6 +131,8 @@ def matches_edit(request, match_id):
 
 
 def tournament_edit(request, tournament_id):
+    if not request.user.is_superuser:
+        raise Http404("Страница доступна только администратору")
     tournament_instance = get_object_or_404(SportTournament, pk=tournament_id)
     
     if request.method == "GET":
@@ -135,3 +150,17 @@ def tournament_edit(request, tournament_id):
         template = loader.get_template('matches/tournament_create.html')
         rend = template.render({"form": form_data}, request)
         return HttpResponse(rend)
+
+def tournament_delete(request, tournament_id):
+    if not request.user.is_superuser:
+        raise Http404("Страница доступна только администратору")
+    tournament = get_object_or_404(SportTournament, pk=tournament_id)
+    tournament.delete()
+    return redirect("tournaments")
+
+def match_delete(request, match_id):
+    if not request.user.is_superuser:
+        raise Http404("Страница доступна только администратору")
+    match = get_object_or_404(Match, pk=match_id)
+    match.delete()
+    return redirect("matches")
