@@ -14,4 +14,5 @@ urlpatterns = [
     path('tournaments/edit/<int:tournament_id>/', views.tournament_edit, name='tournament_edit'),
     path('delete/<int:match_id>/', views.match_delete, name='matches_delete'),
     path('tournaments/delete/<int:tournament_id>/', views.tournament_delete, name='tournament_delete'),
+    path('register/', views.user_register, name='register')
 ]

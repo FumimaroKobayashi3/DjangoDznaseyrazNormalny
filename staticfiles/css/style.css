@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f9f9f9;
+}
+
+/* Шапка с цветом и отступами */
+header {
+    background-color: #333;
+    padding: 10px 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+header a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+/* Круглая аватарка в шапке */
+.avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+
+/* Карточки матчей и турниров */
+.card {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+/* Картинка матча/турнира */
+.card-img {
+    max-width: 150px;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* Простые кнопки */
+button, .btn {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+}

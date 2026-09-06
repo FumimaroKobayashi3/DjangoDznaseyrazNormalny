@@ -1,33 +1,57 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Матчи</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+    {% csrf_token %}
+    <header>
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }}! 
+            {% if user.profile.avatar %}
+               <img src="{{ match.image.url }}" alt="Матч" style="max-width: 250px; display: block; margin: 10px 0; border-radius: 6px;">
+            {% endif %}
+            </p>
+        {% endif %}
+    </header>
+
     <p><a href="/matches/tournaments/">Перейти к списку турниров</a></p>
 
     <h1>{{ title }}</h1>
 
-{% for match in matches %}
-    <h3>
-        <a href="/matches/{{ match.id }}/">
-            {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
-        </a>
-    </h3>
-    <p>Локация: {{ match.location }}</p>
-    <p>Время: {{ match.start_time }} — {{ match.end_time }}</p>
-
-    
     {% if user.is_superuser %}
-        <p>
-            <a href="/matches/{{ match.id }}/">Просмотр</a> | 
-            <a href="/matches/edit/{{ match.id }}/">Редактировать</a> | 
-            <a href="/matches/delete/{{ match.id }}/">Удалить</a>
-        </p>
+        <p><a href="/matches/create/">+ Добавить матч</a></p>
     {% endif %}
 
-    <hr>
+{% for match in matches %}
+    <div id="match-{{ match.id }}">
+        <h3>
+            <a href="/matches/{{ match.id }}/">
+                {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
+            </a>
+        </h3>
+
+        {% if match.image %}
+            <img src="{{ match.image.url }}" alt="Матч" style="max-width: 200px; display: block; margin-bottom: 10px;">
+        {% endif %}
+
+        <p>Локация: {{ match.location }}</p>
+        <p>Время: {{ match.start_time }} — {{ match.end_time }}</p>
+
+        {% if user.is_superuser %}
+            <p>
+                <a href="/matches/{{ match.id }}/">Просмотр</a> | 
+                <a href="/matches/edit/{{ match.id }}/">Редактировать</a> | 
+                <a href="#" onclick="deleteItem('/matches/delete/{{ match.id }}/', 'match-{{ match.id }}'); return false;">Удалить</a>
+            </p>
+        {% endif %}
+        <hr>
+    </div>
 {% endfor %}
+
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

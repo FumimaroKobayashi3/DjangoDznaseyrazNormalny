@@ -1,31 +1,58 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>{{ title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+    {% csrf_token %}
+    <header>
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }}! 
+            {% if user.profile.avatar %}
+               <img src="{{ match.image.url }}" alt="Матч" style="max-width: 250px; display: block; margin: 10px 0; border-radius: 6px;">
+            {% endif %}
+            </p>
+        {% endif %}
+    </header>
+
     <h1>{{ title }}</h1>
 
-
-{% for tournament in tournaments %}
-    <h3>
-        <a href="/matches/tournaments/{{ tournament.id }}/">
-            {{ tournament.name }} ({{ tournament.finished_count }})
-        </a>
-    </h3>
-    <p>Даты: {{ tournament.start_date }} — {{ tournament.end_date }}</p>
-
     {% if user.is_superuser %}
-        <p>
-            <a href="/matches/tournaments/{{ tournament.id }}/">Просмотр</a> | 
-            <a href="/matches/tournaments/edit/{{ tournament.id }}/">Редактировать</a> | 
-            <a href="/matches/tournaments/delete/{{ tournament.id }}/">Удалить</a>
-        </p>
+        <p><a href="/matches/tournament/create/">+ Добавить турнир</a></p>
     {% endif %}
 
-    <hr>
+{% for tournament in tournaments %}
+    <div id="tournament-{{ tournament.id }}">
+        <h3>
+            <a href="/matches/tournaments/{{ tournament.id }}/">
+                {{ tournament.name }} ({{ tournament.finished_count }})
+            </a>
+        </h3>
+
+        {% if tournament.image %}
+            <img src="{{ tournament.image.url }}" alt="Турнир" style="max-width: 200px; display: block; margin-bottom: 10px;">
+        {% endif %}
+
+        <p>Даты: {{ tournament.start_date }} — {{ tournament.end_date }}</p>
+
+        {% if user.is_superuser %}
+            <p>
+                <a href="/matches/tournaments/{{ tournament.id }}/">Просмотр</a> | 
+                <a href="/matches/tournaments/edit/{{ tournament.id }}/">Редактировать</a> | 
+                <a href="#" onclick="deleteItem('/matches/tournaments/delete/{{ tournament.id }}/', 'tournament-{{ tournament.id }}'); return false;">Удалить</a>
+            </p>
+        {% endif %}
+        <hr>
+    </div>
+{% empty %}
+    <p>Турниров пока нет.</p>
 {% endfor %}
+
     <p><a href="/matches/">К списку матчей</a></p>
+
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

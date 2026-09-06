@@ -1,37 +1,52 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>{{ tournament.name }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+    {% csrf_token %}
+    <header>
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }}! 
+            {% if user.profile.avatar %}
+                <img src="{{ match.image.url }}" alt="Матч" style="max-width: 250px; display: block; margin: 10px 0; border-radius: 6px;">
+            {% endif %}
+            </p>
+        {% endif %}
+    </header>
+
+    <h1>{{ tournament.name }}</h1>
+
+    {% if tournament.image %}
+        <img src="{{ tournament.image.url }}" alt="Турнир" style="max-width: 250px; display: block; margin-bottom: 10px;">
+    {% endif %}
+
+    <p>Даты: {{ tournament.start_date }} — {{ tournament.end_date }}</p>
+
     {% if user.is_superuser %}
         <p>
-            <a href="/matches/tournaments/edit/{{ tournament.id }}/">Редактировать этот турнир</a> | 
-            <a href="/matches/tournaments/delete/{{ tournament.id }}/">Удалить этот турнир</a>
+            <a href="/matches/tournaments/edit/{{ tournament.id }}/">Редактировать</a>
         </p>
     {% endif %}
 
-    <h1>Турнир: {{ tournament.name }}</h1>
-    <p>Старт: {{ tournament.start_date }}</p>
-    <p>Конец: {{ tournament.end_date }}</p>
-
     <h2>Матчи турнира:</h2>
     {% for match in matches %}
-        <div>
-            <h4>
+        <div id="match-{{ match.id }}">
+            <p>
                 <a href="/matches/{{ match.id }}/">
                     {{ match.home }} {{ match.home_score }} : {{ match.visitors_score }} {{ match.visitors }}
                 </a>
-            </h4>
-            <p>Начало: {{ match.start_time }} | Конец: {{ match.end_time }}</p>
-            <p>Победитель: {{ match.winner|default:"Ещё не определён" }}</p>
+            </p>
         </div>
-        <hr>
     {% empty %}
-        <p>В этом турнире пока нет матчей.</p>
+        <p>Матчей нет.</p>
     {% endfor %}
 
-    <p><a href="/matches/tournaments/">К списку турниров</a></p>
+    <p><a href="/matches/tournaments/">Назад к списку турниров</a></p>
+
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>

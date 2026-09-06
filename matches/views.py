@@ -1,9 +1,10 @@
-from django.http import HttpResponse, Http404
+from django.http import HttpResponse, Http404, JsonResponse
 from django.template import loader
 from django.utils import timezone
 from .models import Match, SportTournament
-from .forms import CreateMatchesForm, CreateTournamentForm
+from .forms import CreateMatchesForm, CreateTournamentForm, UserRegisterForm
 from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth import login
 
 def matches(request):
     template = loader.get_template('matches/matches.html')
@@ -76,7 +77,7 @@ def matches_create(request):
         return HttpResponse(rend)
         
     elif request.method == "POST":
-        form_data = CreateMatchesForm(request.POST)
+        form_data = CreateMatchesForm(request.POST, request.FILES)
         if form_data.is_valid():
             form_data.save()
             return redirect("matches")
@@ -97,7 +98,7 @@ def tournament_create(request):
         return HttpResponse(rend)
         
     elif request.method == "POST":
-        form_data = CreateTournamentForm(request.POST)
+        form_data = CreateTournamentForm(request.POST, request.FILES)
         if form_data.is_valid():
             form_data.save()  
             return redirect("tournaments")
@@ -112,15 +113,13 @@ def matches_edit(request, match_id):
     match_instance = get_object_or_404(Match, pk=match_id)
     
     if request.method == "GET":
-        
         form = CreateMatchesForm(instance=match_instance)
         template = loader.get_template('matches/matches_create.html') 
         rend = template.render({"form": form}, request)
         return HttpResponse(rend)
         
     elif request.method == "POST":
-        
-        form_data = CreateMatchesForm(request.POST, instance=match_instance)
+        form_data = CreateMatchesForm(request.POST, request.FILES, instance=match_instance)
         if form_data.is_valid():
             form_data.save()
             return redirect("match_det", match_id=match_instance.id)
@@ -142,7 +141,7 @@ def tournament_edit(request, tournament_id):
         return HttpResponse(rend)
         
     elif request.method == "POST":
-        form_data = CreateTournamentForm(request.POST, instance=tournament_instance)
+        form_data = CreateTournamentForm(request.POST, request.FILES, instance=tournament_instance)
         if form_data.is_valid():
             form_data.save()
             return redirect("tournament_det", tournament_id=tournament_instance.id)
@@ -156,11 +155,29 @@ def tournament_delete(request, tournament_id):
         raise Http404("Страница доступна только администратору")
     tournament = get_object_or_404(SportTournament, pk=tournament_id)
     tournament.delete()
-    return redirect("tournaments")
+    return JsonResponse({'status': 'ok'})
 
 def match_delete(request, match_id):
     if not request.user.is_superuser:
         raise Http404("Страница доступна только администратору")
     match = get_object_or_404(Match, pk=match_id)
     match.delete()
-    return redirect("matches")
+    return JsonResponse({'status': 'ok'})
+
+def user_register(request):
+    if request.method == "GET":
+        form = UserRegisterForm()
+        template = loader.get_template('auth/register.html')
+        rend = template.render({"form": form}, request)
+        return HttpResponse(rend)
+
+    elif request.method == "POST":
+        form_data = UserRegisterForm(request.POST, request.FILES)
+        if form_data.is_valid():
+            user = form_data.save()
+            login(request, user)
+            return redirect("matches")
+            
+        template = loader.get_template('auth/register.html')
+        rend = template.render({"form": form_data}, request)
+        return HttpResponse(rend)
